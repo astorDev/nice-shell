@@ -1,1 +1,3 @@
-- [ ] Update package versions in the template
+- [ ] Update template packages to their latest versions
+- [ ] Add `RunCli` extension accepting 0 args.
+- [ ] Update template to use hesive app + helpers (see tell/cli)
