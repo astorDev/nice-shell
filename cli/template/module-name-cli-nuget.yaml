@@ -1,4 +1,4 @@
-name: ProjectName.Module.Cli Nuget
+name: ProjectName.ModuleName.Cli Nuget
 on:
   push:
     paths:
@@ -13,5 +13,5 @@ jobs:
     steps:
       - uses: astorDev/versy/calver/nuget@main
         with:
-          project: path/to/cli/ProjectName.Module.Cli
+          project: path/to/cli/ProjectName.ModuleName.Cli
           nuget-api-key: ${{ secrets.NUGET_API_KEY }}
