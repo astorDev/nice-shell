@@ -2,8 +2,8 @@ name: ProjectName.Module.Cli Nuget
 on:
   push:
     paths:
-      - 'cli/lib/**'
-      - '.github/workflows/cli-nuget.yaml'
+      - 'path/to/cli/lib/**'
+      - '.github/workflows/module-name-cli-nuget.yaml'
   workflow_dispatch:
 
 jobs:

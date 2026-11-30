@@ -1,0 +1,17 @@
+name: NiceShell.Module.Cli Nuget
+on:
+  push:
+    paths:
+      - 'path/to/cli/lib/**'
+      - '.github/workflows/user-path-variable-cli-nuget.yaml'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    name: Pack & Publish nuget
+    runs-on: ubuntu-latest
+    steps:
+      - uses: astorDev/versy/calver/nuget@main
+        with:
+          project: path/to/cli/NiceShell.Module.Cli
+          nuget-api-key: ${{ secrets.NUGET_API_KEY }}
