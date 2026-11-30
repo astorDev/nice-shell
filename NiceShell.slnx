@@ -4,6 +4,7 @@
   <Project Path="cli/play/NiceShell.CliTemplate.Playground.csproj" />
   <Project Path="cli/play-template/Template.Playground.csproj" />
   <Project Path="path/uservar/cli/NiceShell.UserPathVariable.Cli.csproj" />
+  <Project Path="path/uservar/lib/NiceShell.UserPathVariable.csproj" />
   <Project Path="proxy/lib/NiceShell.Proxy.csproj" />
   <Project Path="cli/lib/NiceShell.Cli.csproj" />
   <Project Path="cli/template/Template.Cli.csproj" />

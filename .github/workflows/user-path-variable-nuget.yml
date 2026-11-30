@@ -1,0 +1,17 @@
+name: NiceShell.UserPathVariable Nuget
+on:
+  push:
+    paths:
+      - 'path/uservar/lib/**'
+      - '.github/workflows/user-path-variable-nuget.yml'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    name: Pack & Publish nuget
+    runs-on: ubuntu-latest
+    steps:
+      - uses: astorDev/versy/calver/nuget@main
+        with:
+          project: path/uservar/lib/NiceShell.UserPathVariable
+          nuget-api-key: ${{ secrets.NUGET_API_KEY }}
