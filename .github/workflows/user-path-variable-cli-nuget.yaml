@@ -2,8 +2,8 @@ name: NiceShell.Module.Cli Nuget
 on:
   push:
     paths:
-      - 'cli/lib/**'
-      - '.github/workflows/cli-nuget.yaml'
+      - 'path/uservar/cli/**'
+      - '.github/workflows/user-path-variable-cli-nuget.yaml'
   workflow_dispatch:
 
 jobs:
