@@ -7,4 +7,9 @@
     <RootNamespace>NiceShell</RootNamespace>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Copaster.IO" Version="2026.110.110.9" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.12" />
+  </ItemGroup>
+
 </Project>
