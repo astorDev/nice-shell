@@ -10,7 +10,7 @@
   <ItemGroup>
     <PackageReference Include="Hesive.Apps" Version="2026.109.126.4" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.8" />
-    <PackageReference Include="System.CommandLine" Version="2.0.8" />
+    <PackageReference Include="NiceShell.Logger" Version="2026.110.126.13" />
   </ItemGroup>
 
 </Project>
