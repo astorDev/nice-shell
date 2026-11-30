@@ -1,7 +1,7 @@
 T ?= .
 
 install-template:
-	dotnet new install $(T)
+	dotnet new install $(T) --force
 
 uninstall-template:
 	dotnet new uninstall NiceShell.Cli.Templates

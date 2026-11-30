@@ -6,19 +6,20 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <PackAsTool>true</PackAsTool>
-    <ToolCommandName>projectName-example</ToolCommandName>
+    <ToolCommandName>project-name-module-name</ToolCommandName>
     <RootNamespace>ProjectName</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="NiceShell.Cli" Version="2026.108.104.12" />
-    <PackageReference Include="NiceShell.Logger" Version="2026.109.105.7" />
+    <PackageReference Include="Hesive.Apps" Version="2026.109.126.4" />
+    <PackageReference Include="NiceShell.Cli" Version="2026.111.130.21" />
   </ItemGroup>
 
   <ItemGroup>
     <Using Include="System.CommandLine" />
     <Using Include="NiceShell" />
     <Using Include="ProjectName" />
+    <Using Include="Microsoft.Extensions.DependencyInjection" />
   </ItemGroup>
 
 </Project>

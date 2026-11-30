@@ -2,7 +2,7 @@ using Microsoft.Extensions.Logging;
 
 namespace ProjectName;
 
-public class ExampleCommand : Command
+public class GreetCommand : Command
 {
     private readonly Option<string> nameOption = new("--name")
     {
@@ -15,9 +15,9 @@ public class ExampleCommand : Command
         Description = "The path from which to read files.",
         Arity = ArgumentArity.ExactlyOne
     };
-    private readonly ILogger<ExampleCommand> logger;
+    private readonly ILogger<GreetCommand> logger;
 
-    public ExampleCommand(ILogger<ExampleCommand> logger) : base("example", "Greet a person by name.")
+    public GreetCommand(ILogger<GreetCommand> logger) : base("greet", "Greet a person by name.")
     {
         Add(pathArgument);
         Add(nameOption);
