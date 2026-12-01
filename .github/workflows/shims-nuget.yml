@@ -1,0 +1,17 @@
+name: NiceShell.Shims Nuget
+on:
+  push:
+    paths:
+      - 'path/shims/lib/**'
+      - '.github/workflows/shims-nuget.yml'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    name: Pack & Publish nuget
+    runs-on: ubuntu-latest
+    steps:
+      - uses: astorDev/versy/calver/nuget@main
+        with:
+          project: path/shims/lib/NiceShell.Shims
+          nuget-api-key: ${{ secrets.NUGET_API_KEY }}
