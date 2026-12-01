@@ -1,1 +1,1 @@
-- [ ] Implement functionality described in the [README](README.md)
+- [x] Implement functionality described in the [README](README.md)
