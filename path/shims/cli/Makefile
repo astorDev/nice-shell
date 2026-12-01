@@ -1,7 +1,11 @@
-ARGS ?= . --name John
+ARGS ?= generate buffer /bin/echo 
 
 run:
 	dotnet run -- $(ARGS)
+
+smoke:
+	make run
+	./buffer "sending smoke..."
 
 install:
 	dotnet pack -c Release
