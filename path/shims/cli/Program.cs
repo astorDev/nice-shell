@@ -3,7 +3,7 @@ var builder = new Hesive.AppBuilder();
 builder.Configuration.AddLoggingCliOptions(args);
 builder.Logging.AddNiceShell();
 
-builder.Services.AddCommand<GreetCommand>();
+builder.Services.AddCommand<GenerateCommand>();
 builder.Services.AddAutoRootCommand("NiceShell Module", configure: r =>
 {
     r.AddLoggingCliOptions();
