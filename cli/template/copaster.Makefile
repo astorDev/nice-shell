@@ -7,7 +7,7 @@ in-output:
 	rm -rf copaster.Makefile
 
 in-caller:
-	replace --all-cases path/uservar/cli $(OUTPUT)
+	replace --folder $(OUTPUT) --all-cases path/to/cli $(OUTPUT)
 	cp $(OUTPUT)/`kebabed $(MODULE)`-cli-nuget.yaml .github/workflows/`kebabed $(MODULE)`-cli-nuget.yaml
 	rm -rf $(OUTPUT)/`kebabed $(MODULE)`-cli-nuget.yaml
 	dotnet sln add $(OUTPUT) --in-root

@@ -1,0 +1,18 @@
+ARGS ?= . --name John
+
+run:
+	dotnet run -- $(ARGS)
+
+install:
+	dotnet pack -c Release
+	dotnet tool install --global --source ./bin/Release NiceShell.Shims.Cli --allow-downgrade
+
+install-from-nuget:
+	dotnet tool install --global NiceShell.Shims.Cli
+
+uninstall:
+	dotnet tool uninstall --global NiceShell.Shims.Cli
+
+reinstall:
+	make uninstall || true
+	make install

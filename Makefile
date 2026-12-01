@@ -9,6 +9,10 @@ lib-n-play:
 	dotnet sln add `kebabed $(MODULE)/play` --in-root
 	make -C `kebabed $(MODULE)/play` test
 
+new-cli:
+	dotnet new cli -n NiceShell.$(MODULE) -o $(OUTPUT)/cli
+	copaster-magic $(OUTPUT)/cli --project=NiceShell --module=$(MODULE)
+
 feature-branch:
 	git switch --create $(BRANCH)
 
