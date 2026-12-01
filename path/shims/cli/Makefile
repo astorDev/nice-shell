@@ -4,6 +4,7 @@ run:
 	dotnet run -- $(ARGS)
 
 smoke:
+	make run ARGS="--help"
 	make run
 	./buffer "sending smoke..."
 
