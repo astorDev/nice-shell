@@ -2,12 +2,14 @@ namespace NiceShell;
 
 public class GenerateCommand : Command
 {
+    public const string DefaultFolder = ".";
+
     private readonly ShimService shimService;
 
     public Option<string> FolderOption = new("--folder", "-f")
     {
         Description = "The folder to write shims into.",
-        DefaultValueFactory = _ => "."
+        DefaultValueFactory = _ => DefaultFolder
     };
 
     public Argument<string> AliasArgument = new("alias")

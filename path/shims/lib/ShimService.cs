@@ -4,9 +4,18 @@ namespace NiceShell;
 
 public class ShimService(ILogger<ShimService> logger)
 {
+    public const string AliasPattern = "^[A-Za-z0-9_.-]+$";
+
+    public const string CmdExtension = ".cmd";
+
+    public static readonly UnixFileMode ShimMode =
+        UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute |
+        UnixFileMode.GroupRead | UnixFileMode.GroupExecute |
+        UnixFileMode.OtherRead | UnixFileMode.OtherExecute;
+
     public IReadOnlyList<Copaster.File> SaveFiles(Copaster.Folder targetFolder, Copaster.File executableFileToShim, string alias)
     {
-        if (!System.Text.RegularExpressions.Regex.IsMatch(alias, "^[A-Za-z0-9_.-]+$")) throw new ArgumentException("Alias must contain only letters, digits, underscore, period, or hyphen.", nameof(alias));
+        if (!System.Text.RegularExpressions.Regex.IsMatch(alias, AliasPattern)) throw new ArgumentException("Alias must contain only letters, digits, underscore, period, or hyphen.", nameof(alias));
         var executablePath = Path.GetFullPath(executableFileToShim.Path);
         ShShimScript.Create(executablePath);
         if (OperatingSystem.IsWindows()) CmdShimScript.Create(executablePath);
@@ -27,16 +36,11 @@ public class ShimService(ILogger<ShimService> logger)
     public IReadOnlyList<Copaster.File> SaveWindows(Copaster.Folder folder, string alias, string executablePath)
     {
         var shShim = folder.File(alias);
-        var cmdShim = folder.File($"{alias}.cmd");
+        var cmdShim = folder.File($"{alias}{CmdExtension}");
         System.IO.File.WriteAllText(shShim.Path, ShShimScript.Create(executablePath));
         System.IO.File.WriteAllText(cmdShim.Path, CmdShimScript.Create(executablePath));
         logger.LogInformation("Created sh shim {ShimPath}", Path.GetFullPath(shShim.Path));
         logger.LogInformation("Updated cmd shim {ShimPath}", Path.GetFullPath(cmdShim.Path));
         return new[] { shShim, cmdShim };
     }
-
-    public static UnixFileMode ShimMode =>
-        UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute |
-        UnixFileMode.GroupRead | UnixFileMode.GroupExecute |
-        UnixFileMode.OtherRead | UnixFileMode.OtherExecute;
 }
