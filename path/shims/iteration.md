@@ -3,7 +3,7 @@
 ## Code Reference
 
 ```csharp
-class ShimService();
+class ShimService;
 static class ShShimScript;
 static class CmdShimScript;
 ```
