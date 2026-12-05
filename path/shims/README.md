@@ -2,27 +2,48 @@
 
 Cross-platform tool for generiting shims.
 
-- Creates bash shim on unix-systems.
-- Creates both .cmd and bash shims on window.
+- Creates [sh shim](#sh-shim) on unix-systems.
+- Creates both [.cmd](#cmd-shim) and sh shims on window.
 
 ## CLI
-
-How to use cli:
 
 ```sh
 nice-shell-shims generate --folder target/folder alias path/to/executable
 ```
 
+- `--folder -f` is optional. Defaults to `.`
+
 ## Lib
 
-How to use lib:
-
 ```csharp
-var generator = ShimGenerator.ForCurrentOS(loggerFactory);
-IReadOnlyList<Copaster.File> shimFiles = generator.CreateOrUpdateFiles(
-    targetFolder, // Copaster.Folder
-    executableFile, // Copaster.File
-    alias,
-);
+services.AddShimServiceForCurrentOs();
 ```
 
+```csharp
+class ShimService
+{
+    IReadOnlyList<Copaster.File> SaveFiles(
+        Copaster.Folder targetFolder,
+        Copaster.File executableFileToShim,
+        string alias
+    );
+}
+```
+
+## SH Shim
+
+```sh
+
+```
+
+- one
+- two
+
+## CMD Shim
+
+```sh
+
+```
+
+- one
+- two

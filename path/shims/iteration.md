@@ -3,13 +3,7 @@
 ## Code Reference
 
 ```csharp
-class ShimGenerator(IEnumerable<ISingleShimGenerator> generators);
-
-interface ISingleShimGenerator
-{
-    Copaster.File Generate(); // see README
-}
-
-class BashShimGenerator : ISingleShimGenerator {}
-class CmdShimGenerator : ISingleShimGenerator {}
+class ShimService();
+static class ShShimScript;
+static class CmdShimScript;
 ```
