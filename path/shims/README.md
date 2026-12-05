@@ -9,6 +9,9 @@ Cross-platform tool for generiting shims.
 
 ```sh
 nice-shell-shims generate --folder target/folder alias path/to/executable
+
+Created sh shim `absolute/path/to/shim`
+Updated cmd shim `absolute/path/to/shim.cmd`
 ```
 
 - `--folder -f` is optional. Defaults to `.`
