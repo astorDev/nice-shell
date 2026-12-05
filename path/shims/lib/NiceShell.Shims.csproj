@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Copaster.IO" Version="2026.110.110.9" />
+    <PackageReference Include="Copaster.IO" Version="2026.112.105.10" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.0" />
   </ItemGroup>
 
