@@ -33,13 +33,4 @@ public static class AutoRootCommandExtensions
             return services.AddSingleton<Command, TCommand>();
         }
     }
-
-    extension (Hesive.App app)
-    {
-        public async Task<int> RunAutoRootCommand(string[] args)
-        {
-            var rootCommand = app.Services.GetRequiredService<RootCommand>();
-            return await rootCommand.Parse(args).InvokeAsync();
-        }
-    }
 }

@@ -4,6 +4,32 @@ namespace NiceShell;
 
 public static class RunCliExtensions
 {
+    extension (Hesive.App app)
+    {
+        public async Task<int> RunRootCommand(string[] args)
+        {
+            return await app.RunCliAsync<RootCommand>(async rc =>
+            {
+                return await rc.Parse(args).InvokeAsync();
+            });
+        }
+    }
+
+    public static async Task<int> RunCliAsync<T1>(this App app, Func<Task> func) where T1 : class
+    {
+        try
+        {
+            var service1 = app.Services.GetRequiredService<T1>();
+            await func();
+            return 0;
+        }
+        catch (Exception ex)
+        {
+            app.Logger.LogError(ex, "An error occurred while running the CLI.");
+            return 1;
+        }
+    }
+
     public static async Task<int> RunCliAsync<T1>(this App app, Func<T1, Task> func) where T1 : class
     {
         try
