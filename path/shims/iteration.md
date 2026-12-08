@@ -1,4 +1,5 @@
 - [x] Implement functionality described in the [README](README.md) using [Code Reference](#code-reference)
+- [ ] Support `--output` options
   
 ## Code Reference
 

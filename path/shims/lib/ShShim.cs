@@ -29,7 +29,8 @@ exec "{0}" "$@"
     {
         var content = Create(executableFile);
         var shimFileTarget = folder.File(alias);
+        var result = shimFileTarget.SaveContent(content);
         if (!OperatingSystem.IsWindows()) System.IO.File.SetUnixFileMode(shimFileTarget.FullPath, ShimMode);
-        return shimFileTarget.SaveContent(content);
+        return result;
     }
 }

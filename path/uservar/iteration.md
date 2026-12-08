@@ -1,4 +1,5 @@
-- [ ] Implement functionality described in the [README](README.md)
+- [x] Implement functionality described in the [README](README.md)
+- [ ] Reproduce and fix bug of repeated addition on `~/.zprofile`
 
 ## User PATH on Unix-like systems
 
