@@ -1,7 +1,3 @@
-using System.CommandLine;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
-
 namespace NiceShell;
 
 public class CliBuilder
@@ -12,32 +8,12 @@ public class CliBuilder
 
     public void AddCommand<TCommand>(string? nameOverride = null) where TCommand : Command
     {
-        Services.AddScoped<TCommand>();
-        
-        if (nameOverride == null)
-        {
-            Services.AddScoped<Command, TCommand>();
-        }
-        else
-        {
-            Services.AddScoped<Command>(sp => 
-            {
-                var command = sp.GetRequiredService<TCommand>();
-                return new CommandRenameProxy(command, nameOverride);
-            });
-        }
+        Services.AddCommand<TCommand>(nameOverride);
     }
 
     public void AddAsRootCommand<TCommand>(string? descriptionOverwrite = null) where TCommand : Command
     {
-        Services.AddScoped<TCommand>();
-        Services.AddScoped<RootCommand>(sp =>
-        {
-            var command = sp.GetRequiredService<TCommand>();
-            var description = descriptionOverwrite ?? command.Description ?? throw new InvalidOperationException($"Command {typeof(TCommand).Name} has no description and no description override was provided.");
-            
-            return new CommandRootingProxy(command, description);
-        });
+        Services.AddAsRootCommand<TCommand>(descriptionOverwrite);
     }
 
     public CliBuilder()
@@ -98,35 +74,5 @@ public class CliBuilder
     class LoggingBuilder(IServiceCollection services) : ILoggingBuilder
     {
         public IServiceCollection Services { get; } = services;
-    }
-}
-
-internal sealed class CommandRenameProxy : Command
-{
-    public CommandRenameProxy(Command wrapped, string overrideName) : base(overrideName, wrapped.Description)
-    {
-        foreach (var subcommand in wrapped.Subcommands) Subcommands.Add(subcommand);
-        foreach (var option in wrapped.Options) Options.Add(option);
-        foreach (var argument in wrapped.Arguments) Arguments.Add(argument);
-        foreach (var alias in wrapped.Aliases) Aliases.Add(alias);
-
-        Action = wrapped.Action;
-        Hidden = wrapped.Hidden;
-        TreatUnmatchedTokensAsErrors = wrapped.TreatUnmatchedTokensAsErrors;
-    }
-}
-
-internal sealed class CommandRootingProxy : RootCommand
-{
-    public CommandRootingProxy(Command wrapped, string description) : base(description)
-    {
-        foreach (var subcommand in wrapped.Subcommands) Subcommands.Add(subcommand);
-        foreach (var option in wrapped.Options) Options.Add(option);
-        foreach (var argument in wrapped.Arguments) Arguments.Add(argument);
-        foreach (var alias in wrapped.Aliases) Aliases.Add(alias);
-
-        Action = wrapped.Action;
-        Hidden = wrapped.Hidden;
-        TreatUnmatchedTokensAsErrors = wrapped.TreatUnmatchedTokensAsErrors;
     }
 }
